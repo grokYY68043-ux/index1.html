@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham Kadam — AI Evaluation & Data Annotation Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a26;--surface3:#22223a;
+  --text:#e8e6f0;--text-dim:#8a87a0;--text-muted:#5a5870;
+  --accent:#6c5ce7;--accent2:#a29bfe;--accent3:#00cec9;--accent4:#fd79a8;
+  --gradient:linear-gradient(135deg,#6c5ce7,#a29bfe,#00cec9);
+  --card-border:1px solid rgba(108,92,231,0.12);
+  --glow:0 0 40px rgba(108,92,231,0.15);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--accent);color:white}
+
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:0.4}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,10,15,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(108,92,231,0.08);padding:0 2rem}
+nav .inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;
+  background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+nav .links{display:flex;gap:2rem}
+nav .links a{color:var(--text-dim);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color 0.3s}
+nav .links a:hover{color:var(--accent2)}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:8rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;
+  background:radial-gradient(circle,rgba(108,92,231,0.12) 0%,transparent 70%);
+  border-radius:50%;animation:float 8s ease-in-out infinite}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(0,206,201,0.08) 0%,transparent 70%);
+  border-radius:50%;animation:float 10s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
+
+.hero-content{max-width:900px;text-align:center;position:relative;z-index:1}
+.hero-badge{display:inline-block;padding:0.4rem 1.2rem;border:1px solid rgba(108,92,231,0.3);
+  border-radius:100px;font-size:0.75rem;color:var(--accent2);letter-spacing:0.1em;
+  text-transform:uppercase;margin-bottom:1.5rem;background:rgba(108,92,231,0.06);animation:fadeUp 0.8s ease}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;
+  line-height:1.1;margin-bottom:1rem;animation:fadeUp 0.8s ease 0.1s both}
+.hero h1 .gradient{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.1rem;color:var(--text-dim);max-width:650px;margin:0 auto 2rem;animation:fadeUp 0.8s ease 0.2s both}
+.hero-stats{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.3s both}
+.hero-stats .stat{text-align:center}
+.hero-stats .stat .num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;
+  background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stats .stat .label{font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.2rem}
+
+.hero-cta{display:flex;gap:1rem;justify-content:center;margin-top:2.5rem;animation:fadeUp 0.8s ease 0.4s both}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.8rem;border-radius:8px;
+  font-size:0.9rem;font-weight:600;text-decoration:none;transition:all 0.3s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:white}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:var(--glow)}
+.btn-ghost{background:transparent;color:var(--text-dim);border:1px solid rgba(108,92,231,0.2)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent2)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--accent);
+  letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem}
+.section-title{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;margin-bottom:0.5rem}
+.section-desc{color:var(--text-dim);font-size:0.95rem;max-width:550px;margin-bottom:3rem}
+
+/* ─── FEATURED BANNER ─── */
+.featured-banner{background:linear-gradient(135deg,rgba(253,121,168,0.06),rgba(108,92,231,0.08),rgba(0,206,201,0.06));
+  border-top:1px solid rgba(253,121,168,0.15);border-bottom:1px solid rgba(253,121,168,0.15);
+  position:relative;overflow:hidden;padding:0}
+.featured-banner::before{content:'';position:absolute;top:-50%;right:-10%;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(253,121,168,0.08) 0%,transparent 70%);border-radius:50%}
+.featured-inner{max-width:1100px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;
+  display:flex;align-items:flex-start;gap:2.5rem;flex-wrap:wrap}
+.featured-icon{width:72px;height:72px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(253,121,168,0.15),rgba(108,92,231,0.15));
+  display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;
+  border:1px solid rgba(253,121,168,0.2);box-shadow:0 0 30px rgba(253,121,168,0.1)}
+.featured-content{flex:1;min-width:280px}
+.featured-label{display:inline-flex;align-items:center;gap:0.4rem;
+  padding:0.3rem 0.8rem;border-radius:100px;font-size:0.65rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.6rem;
+  background:rgba(253,121,168,0.12);color:var(--accent4);border:1px solid rgba(253,121,168,0.2)}
+.featured-label .pulse{width:6px;height:6px;border-radius:50%;background:var(--accent4);
+  animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.5)}}
+.featured-content h2{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:0.4rem}
+.featured-content h2 .aq{background:linear-gradient(135deg,var(--accent4),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.featured-content>p{font-size:0.88rem;color:var(--text-dim);line-height:1.6}
+.featured-meta{display:flex;flex-wrap:wrap;gap:0.8rem;margin-top:0.8rem}
+.featured-meta .fm{display:inline-flex;align-items:center;gap:0.4rem;padding:0.35rem 0.8rem;
+  border-radius:8px;font-size:0.72rem;font-weight:600;
+  background:rgba(108,92,231,0.08);color:var(--accent2);border:1px solid rgba(108,92,231,0.12)}
+.featured-meta .fm.rate{background:rgba(0,206,201,0.08);color:var(--accent3);border-color:rgba(0,206,201,0.15)}
+.featured-quote{margin-top:1rem;padding:0.8rem 1rem;border-left:3px solid var(--accent4);
+  background:rgba(253,121,168,0.04);border-radius:0 8px 8px 0;
+  font-size:0.78rem;color:var(--text-dim);font-style:italic;line-height:1.6}
+.featured-quote strong{color:var(--text);font-style:normal}
+
+/* ─── PLATFORMS GRID ─── */
+.platforms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+.platform-card{background:var(--surface);border:var(--card-border);border-radius:12px;
+  padding:1.4rem;text-align:center;transition:all 0.3s;position:relative;overflow:hidden}
+.platform-card:hover{transform:translateY(-4px);border-color:rgba(108,92,231,0.3);box-shadow:var(--glow)}
+.platform-card .icon{width:40px;height:40px;border-radius:10px;margin:0 auto 0.8rem;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  background:rgba(108,92,231,0.1);color:var(--accent2)}
+.platform-card h3{font-size:0.8rem;font-weight:600;margin-bottom:0.3rem}
+.platform-card p{font-size:0.65rem;color:var(--text-muted);line-height:1.4}
+.platform-card.highlight{border-color:rgba(0,206,201,0.3);background:linear-gradient(135deg,rgba(0,206,201,0.05),var(--surface))}
+.platform-card.highlight .icon{background:rgba(0,206,201,0.1);color:var(--accent3)}
+.platform-card.featured{border-color:rgba(253,121,168,0.3);
+  background:linear-gradient(135deg,rgba(253,121,168,0.06),rgba(108,92,231,0.04),var(--surface))}
+.platform-card.featured .icon{background:rgba(253,121,168,0.12);color:var(--accent4)}
+
+/* ─── SKILLS ─── */
+.skills-section{background:var(--surface);border-top:1px solid rgba(108,92,231,0.08);
+  border-bottom:1px solid rgba(108,92,231,0.08)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.skill-card{background:var(--surface2);border:var(--card-border);border-radius:14px;padding:1.8rem}
+.skill-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.6rem}
+.skill-card h3 span{font-size:1.2rem}
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.tag{padding:0.3rem 0.7rem;border-radius:6px;font-size:0.7rem;font-weight:500;
+  background:rgba(108,92,231,0.08);color:var(--accent2);border:1px solid rgba(108,92,231,0.1);transition:all 0.2s}
+.tag:hover{background:rgba(108,92,231,0.15);border-color:rgba(108,92,231,0.25)}
+.tag.alt{background:rgba(0,206,201,0.08);color:var(--accent3);border-color:rgba(0,206,201,0.1)}
+.tag.alt:hover{background:rgba(0,206,201,0.15);border-color:rgba(0,206,201,0.25)}
+.tag.warm{background:rgba(253,121,168,0.08);color:var(--accent4);border-color:rgba(253,121,168,0.1)}
+
+/* ─── EXPERIENCE TIMELINE ─── */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--accent4),var(--accent),var(--accent3),transparent)}
+.timeline-item{position:relative;margin-bottom:2rem;padding-left:1.5rem}
+.timeline-item::before{content:'';position:absolute;left:-2.35rem;top:0.5rem;width:10px;height:10px;
+  border-radius:50%;background:var(--accent);border:2px solid var(--bg);
+  box-shadow:0 0 0 3px rgba(108,92,231,0.2)}
+.timeline-item.featured-item::before{background:var(--accent4);box-shadow:0 0 0 3px rgba(253,121,168,0.25)}
+.timeline-item h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700}
+.timeline-item .meta{font-size:0.78rem;color:var(--accent2);margin:0.2rem 0 0.5rem;font-family:'JetBrains Mono',monospace}
+.timeline-item .type-badge{display:inline-block;padding:0.15rem 0.5rem;border-radius:4px;
+  font-size:0.6rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-left:0.5rem}
+.type-badge.office{background:rgba(0,206,201,0.15);color:var(--accent3)}
+.type-badge.remote{background:rgba(108,92,231,0.12);color:var(--accent2)}
+.type-badge.elite{background:rgba(253,121,168,0.15);color:var(--accent4)}
+.timeline-item ul{list-style:none}
+.timeline-item ul li{font-size:0.82rem;color:var(--text-dim);margin-bottom:0.3rem;padding-left:1rem;position:relative}
+.timeline-item ul li::before{content:'\2192';position:absolute;left:0;color:var(--accent)}
+
+/* ─── PROJECTS ─── */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.project-card{background:var(--surface);border:var(--card-border);border-radius:14px;
+  padding:2rem;position:relative;overflow:hidden;transition:all 0.3s}
+.project-card:hover{transform:translateY(-3px);box-shadow:var(--glow);border-color:rgba(108,92,231,0.25)}
+.project-card.project-featured{border-color:rgba(253,121,168,0.25);
+  background:linear-gradient(135deg,rgba(253,121,168,0.04),var(--surface))}
+.project-card .badge{display:inline-block;padding:0.2rem 0.7rem;border-radius:6px;
+  font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.8rem}
+.badge.anthropic{background:rgba(253,121,168,0.1);color:var(--accent4)}
+.badge.latex{background:rgba(0,206,201,0.1);color:var(--accent3)}
+.badge.nlp{background:rgba(108,92,231,0.1);color:var(--accent2)}
+.badge.afterquery{background:rgba(253,121,168,0.12);color:var(--accent4);border:1px solid rgba(253,121,168,0.2)}
+.project-card h3{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.5rem}
+.project-card p{font-size:0.82rem;color:var(--text-dim);line-height:1.6;margin-bottom:1rem}
+.project-card .tech{display:flex;flex-wrap:wrap;gap:0.3rem}
+.project-card .tech span{font-family:'JetBrains Mono',monospace;font-size:0.6rem;
+  padding:0.2rem 0.5rem;border-radius:4px;background:rgba(255,255,255,0.04);color:var(--text-muted)}
+
+/* ─── CERTIFICATIONS ─── */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.cert-item{display:flex;align-items:start;gap:1rem;padding:1.2rem;
+  background:var(--surface);border:var(--card-border);border-radius:10px;transition:all 0.3s}
+.cert-item:hover{border-color:rgba(108,92,231,0.2)}
+.cert-icon{width:36px;height:36px;border-radius:8px;background:rgba(108,92,231,0.1);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.cert-item h4{font-size:0.82rem;font-weight:600;margin-bottom:0.15rem}
+.cert-item p{font-size:0.7rem;color:var(--text-muted)}
+
+/* ─── CONTACT ─── */
+.contact-section{background:var(--surface);border-top:1px solid rgba(108,92,231,0.08)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.contact-card{padding:1.8rem;background:var(--surface2);border:var(--card-border);border-radius:12px;
+  text-align:center;transition:all 0.3s}
+.contact-card:hover{border-color:rgba(108,92,231,0.3);transform:translateY(-2px)}
+.contact-card .c-icon{font-size:1.5rem;margin-bottom:0.8rem}
+.contact-card h4{font-size:0.85rem;font-weight:600;margin-bottom:0.3rem}
+.contact-card p{font-size:0.8rem;color:var(--text-dim)}
+.contact-card a{color:var(--accent2);text-decoration:none}
+.contact-card a:hover{text-decoration:underline}
+
+footer{text-align:center;padding:3rem 2rem;font-size:0.75rem;color:var(--text-muted);
+  border-top:1px solid rgba(108,92,231,0.06)}
+
+@media(max-width:768px){
+  nav .links{display:none}
+  .hero h1{font-size:2.2rem}
+  .hero-stats{gap:1.5rem}
+  .hero-stats .stat .num{font-size:1.6rem}
+  .platforms-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .skills-grid,.projects-grid,.certs-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .featured-inner{flex-direction:column;gap:1.5rem}
+}
+
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <div class="logo">SK.</div>
+    <div class="links">
+      <a href="#platforms">Platforms</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#certs">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Available for Annotation & AI Evaluation Roles</div>
+    <h1>Shubham <span class="gradient">Kadam</span></h1>
+    <p>AI Evaluation Specialist & Data Annotator with 4+ years of experience across 13+ platforms — building better AI through high-quality human feedback, STEM expertise, and multilingual annotation.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">13+</div><div class="label">Platforms</div></div>
+      <div class="stat"><div class="num">4+</div><div class="label">Years Experience</div></div>
+      <div class="stat"><div class="num">3</div><div class="label">Languages</div></div>
+      <div class="stat"><div class="num">1000+</div><div class="label">Tasks Completed</div></div>
+    </div>
+    <div class="hero-cta">
+      <a href="/cdn-cgi/l/email-protection#37445f42555f565a4442595352455c5653565a0e0e77505a565e5b1954585a" class="btn btn-primary">✉ Get In Touch</a>
+      <a href="#contact" class="btn btn-ghost">View Contact ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- AFTERQUERY FEATURED BANNER -->
+<section class="featured-banner reveal" style="padding:0">
+  <div class="featured-inner">
+    <div class="featured-icon">🏆</div>
+    <div class="featured-content">
+      <div class="featured-label"><span class="pulse"></span> Accepted — Elite Expert Network</div>
+      <h2>ML/Data Science Expert — <span class="aq">AfterQuery</span></h2>
+      <p>Selected for AfterQuery's curated network of subject matter experts leading AI development across all domains. Currently active on <strong>Project Learn</strong> — a live ML/Data Science evaluation project.</p>
+      <div class="featured-meta">
+        <span class="fm">🧠 ML / Data Science Expert</span>
+        <span class="fm rate">💰 $100 / task</span>
+        <span class="fm">📋 Project Learn — Active</span>
+      </div>
+      <div class="featured-quote">
+        <strong>"Welcome to the team."</strong> — As a member of our elite network, you are now part of a curated group of subject matter experts leading the development of AI across all domains.<br>
+        — <strong>Patris Rokni</strong>, AfterQuery Team
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section id="platforms">
+  <div class="container reveal">
+    <div class="section-label">// where i work</div>
+    <div class="section-title">Annotation Platforms</div>
+    <div class="section-desc">Active across 13+ leading AI data and evaluation platforms worldwide.</div>
+    <div class="platforms-grid">
+      <div class="platform-card featured">
+        <div class="icon">🏆</div>
+        <h3>AfterQuery</h3>
+        <p>ML Expert · Project Learn</p>
+      </div>
+      <div class="platform-card highlight" style="border-color:rgba(253,121,168,0.4);background:linear-gradient(135deg,rgba(253,121,168,0.08),var(--surface));grid-column:span 2">
+        <div class="icon" style="background:rgba(253,121,168,0.15);color:var(--accent4);width:44px;height:44px;font-size:1.2rem">🌟</div>
+        <h3 style="font-size:0.95rem">AfterQuery</h3>
+        <p style="font-size:0.72rem;color:var(--accent4);font-weight:600">ML/Data Science Expert Network · $100/task</p>
+        <p style="font-size:0.62rem;margin-top:0.3rem">Selected for elite expert network · Project Learn</p>
+      </div>
+      <div class="platform-card highlight">
+        <div class="icon">🏢</div>
+        <h3>Innodata</h3>
+        <p>Hybrid Office · Pune</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">🧠</div>
+        <h3>Pareto AI</h3>
+        <p>Lazulite · Mercury</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">🔬</div>
+        <h3>Prolific</h3>
+        <p>Research · Annotation</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">👁</div>
+        <h3>Invisible Tech</h3>
+        <p>AI Training · QA</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">🎯</div>
+        <h3>Outlier AI</h3>
+        <p>Prompt Engineering</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">📊</div>
+        <h3>DataAnnotation.tech</h3>
+        <p>AI Evaluation</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">💡</div>
+        <h3>Mindrift AI</h3>
+        <p>Training Data</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">⚡</div>
+        <h3>Scaled Solutions</h3>
+        <p>NLP Annotation</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">🌐</div>
+        <h3>e2f</h3>
+        <p>Multilingual NLP</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">🔗</div>
+        <h3>Volga Partners</h3>
+        <p>Data Annotation</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">✈</div>
+        <h3>Alignerr</h3>
+        <p>ATC Transcription</p>
+      </div>
+      <div class="platform-card">
+        <div class="icon">🏷</div>
+        <h3>Labelbox</h3>
+        <p>Audio · VAD</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="container reveal">
+    <div class="section-label">// what i do</div>
+    <div class="section-title">Core Skills</div>
+    <div class="section-desc">Deep expertise spanning annotation, NLP, STEM, and AI evaluation.</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3><span>🏷️</span> Annotation & QA</h3>
+        <div class="tags">
+          <span class="tag">Intent Tagging</span><span class="tag">Entity Labeling</span>
+          <span class="tag">Sentiment Classification</span><span class="tag">Hallucination Detection</span>
+          <span class="tag">Tone Mismatch</span><span class="tag">Gold-Standard Datasets</span>
+          <span class="tag">Inter-Annotator Agreement</span><span class="tag">Calibration Workflows</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span>🤖</span> AI Evaluation</h3>
+        <div class="tags">
+          <span class="tag alt">Adversarial Prompting</span><span class="tag alt">LLM Stress Testing</span>
+          <span class="tag alt">Pairwise Comparison</span><span class="tag alt">RLHF Workflows</span>
+          <span class="tag alt">Preference Ranking</span><span class="tag alt">Rubric-Based Scoring</span>
+          <span class="tag alt">Error Analysis</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span>📐</span> LaTeX & STEM</h3>
+        <div class="tags">
+          <span class="tag warm">Equation Typesetting</span><span class="tag warm">Aligned Derivations</span>
+          <span class="tag warm">Calculus</span><span class="tag warm">Linear Algebra</span>
+          <span class="tag warm">Physics</span><span class="tag warm">Differential Equations</span>
+          <span class="tag warm">Probability & Stats</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span>💻</span> Programming & ML</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Pandas</span>
+          <span class="tag">NumPy</span><span class="tag alt">PyTorch</span><span class="tag alt">TensorFlow</span>
+          <span class="tag alt">scikit-learn</span><span class="tag alt">LangChain</span><span class="tag alt">PEFT/LoRA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span>🌍</span> Languages</h3>
+        <div class="tags">
+          <span class="tag warm">Marathi — C2 Native</span>
+          <span class="tag warm">Hindi — C2 Native</span>
+          <span class="tag warm">English — C1 Advanced</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span>🛠️</span> Tools & Workflows</h3>
+        <div class="tags">
+          <span class="tag">Label Studio</span><span class="tag">Labelbox</span><span class="tag">Appen</span>
+          <span class="tag">Google Workspace</span><span class="tag">Overleaf</span><span class="tag">Git</span>
+          <span class="tag">Annotation Dashboards</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container reveal">
+    <div class="section-label">// career timeline</div>
+    <div class="section-title">Experience</div>
+    <div class="section-desc">From elite expert networks to hybrid office roles and specialized freelance work.</div>
+
+    <div class="timeline">
+
+      <div class="timeline-item featured-item">
+        <h3>ML/Data Science Expert — AfterQuery <span class="type-badge elite">Elite Network</span></h3>
+        <div class="meta">Mar 2026 – Present · Remote</div>
+        <ul>
+          <li>Accepted into curated expert network for ML/Data Science evaluation</li>
+          <li>Active on Project Learn — live ML evaluation project at $100/task</li>
+          <li>Evaluate AI model outputs for reasoning, factual accuracy, and domain expertise</li>
+          <li>Contribute to AI development as a subject matter expert across STEM domains</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>AI Data Annotator — Innodata <span class="type-badge office">Hybrid Office</span></h3>
+        <div class="meta">Pune, India</div>
+        <ul>
+          <li>Large-scale NLP & GenAI annotation in structured office environment</li>
+          <li>Intent classification, entity tagging, sentiment labeling, hallucination detection</li>
+          <li>Calibration sessions, quality audits, gold-standard dataset creation</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>STEM Evaluator & LaTeX Specialist — Pareto AI <span class="type-badge remote">Remote</span></h3>
+        <div class="meta">Project Lazulite (Anthropic) · Project Mercury</div>
+        <ul>
+          <li>Adversarial STEM prompts to stump frontier LLMs for Anthropic</li>
+          <li>LaTeX transcription of complex math/physics with high fidelity</li>
+          <li>Model evaluation for reasoning validity and factual correctness</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Data Annotator & Researcher — Prolific <span class="type-badge remote">Remote</span></h3>
+        <div class="meta">Sep 2021 – Present</div>
+        <ul>
+          <li>Text annotation for intents, entities, sentiment, and AI reply quality</li>
+          <li>Error analysis — hallucinations, factual inaccuracies, tone mismatches</li>
+          <li>Calibration sessions for inter-annotator agreement</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>AI Trainer — Invisible Technologies <span class="type-badge remote">Remote</span></h3>
+        <div class="meta">May 2021 – Present</div>
+        <ul>
+          <li>Customer support data labeling (tickets, chats, summaries)</li>
+          <li>Gold-standard dataset creation and edge case identification</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>AI Evaluator — DataAnnotation.tech · Mindrift AI · Scaled Solutions · e2f · Volga Partners · Outlier AI <span class="type-badge remote">Remote</span></h3>
+        <div class="meta">Multiple Platforms · Freelance</div>
+        <ul>
+          <li>AI response evaluation, pairwise comparisons, preference ranking</li>
+          <li>Multilingual annotation (Hindi, Marathi, English)</li>
+          <li>Adversarial prompt engineering and model stress testing</li>
+          <li>Training data creation and STEM content QA</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>ATC Transcription Specialist — Alignerr <span class="type-badge remote">Remote</span></h3>
+        <div class="meta">Freelance</div>
+        <ul>
+          <li>Air Traffic Control audio transcription with ICAO phonetics</li>
+          <li>Voice Activity Detection annotation, speaker turn labeling</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Supply Chain Analyst Intern — Tata Steel</h3>
+        <div class="meta">Jun 2021 – Jul 2021</div>
+        <ul>
+          <li>Optimized 28k+ spare-parts inventory; proposed INR 360M value reduction</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Summer Intern — Deloitte</h3>
+        <div class="meta">Jul 2020 – Aug 2020</div>
+        <ul>
+          <li>Cognitive enterprise search with NLP + semantic similarity on GCP</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- KEY PROJECTS -->
+<section id="projects" style="background:var(--surface);border-top:1px solid rgba(108,92,231,0.08);border-bottom:1px solid rgba(108,92,231,0.08)">
+  <div class="container reveal">
+    <div class="section-label">// highlighted work</div>
+    <div class="section-title">Key Projects</div>
+    <div class="section-desc">Notable projects that demonstrate depth and impact.</div>
+
+    <div class="projects-grid">
+
+      <div class="project-card project-featured">
+        <div class="badge afterquery">⭐ AfterQuery</div>
+        <h3>Project Learn — ML/Data Science Evaluation</h3>
+        <p>Selected as an ML/Data Science expert for AfterQuery's elite network. Evaluating AI model outputs for reasoning quality, domain accuracy, and alignment with expert-level standards. Live project at $100/task.</p>
+        <div class="tech">
+          <span>ml-evaluation</span>
+          <span>data-science</span>
+          <span>expert-review</span>
+          <span>rlhf</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="badge anthropic">Anthropic</div>
+        <h3>Project Lazulite — LLM Stumping</h3>
+        <p>Designed adversarial STEM prompts to expose reasoning failures in frontier language models. Focused on mathematical edge cases, logical paradoxes, and multi-step reasoning breakdowns.</p>
+        <div class="tech">
+          <span>adversarial-prompting</span>
+          <span>mathematics</span>
+          <span>physics</span>
+          <span>logic</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="badge latex">LaTeX</div>
+        <h3>Project Mercury — LaTeX Transcription</h3>
+        <p>High-fidelity transcription of complex mathematical content into LaTeX. Covered advanced calculus, linear algebra, and physics derivations with precise notation consistency.</p>
+        <div class="tech">
+          <span>latex</span>
+          <span>overleaf</span>
+          <span>math-typesetting</span>
+          <span>stem</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="badge nlp">NLP</div>
+        <h3>Customer Support AI Evaluation</h3>
+        <p>Labeled thousands of customer support tickets and AI-generated replies for intent, sentiment, and quality. Identified hallucinations, tone mismatches, and factual errors.</p>
+        <div class="tech">
+          <span>intent-classification</span>
+          <span>sentiment</span>
+          <span>hallucination-detection</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="badge nlp">Multilingual</div>
+        <h3>Multilingual Annotation Pipeline</h3>
+        <p>Annotated and evaluated NLP data across Hindi, Marathi, and English language pairs. Ensured fluency, semantic accuracy, and cultural nuance in translation quality assessments.</p>
+        <div class="tech">
+          <span>hindi</span>
+          <span>marathi</span>
+          <span>english</span>
+          <span>nlu</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="container reveal">
+    <div class="section-label">// credentials</div>
+    <div class="section-title">Certifications</div>
+    <div class="section-desc">Continuous learning in ML, NLP, and AI development.</div>
+    <div class="certs-grid">
+      <div class="cert-item"><div class="cert-icon">🎓</div><div><h4>Machine Learning Specialization</h4><p>Stanford University / Coursera (Andrew Ng)</p></div></div>
+      <div class="cert-item"><div class="cert-icon">🧠</div><div><h4>Deep Learning Specialization</h4><p>DeepLearning.AI / Coursera</p></div></div>
+      <div class="cert-item"><div class="cert-icon">🔗</div><div><h4>LangChain for LLM App Development</h4><p>DeepLearning.AI</p></div></div>
+      <div class="cert-item"><div class="cert-icon">💬</div><div><h4>NLP Specialization</h4><p>DeepLearning.AI / Coursera</p></div></div>
+      <div class="cert-item"><div class="cert-icon">🐍</div><div><h4>Python for Data Science and ML</h4><p>Udemy</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section style="background:var(--surface);border-top:1px solid rgba(108,92,231,0.08);border-bottom:1px solid rgba(108,92,231,0.08)">
+  <div class="container reveal">
+    <div class="section-label">// education</div>
+    <div class="section-title">Academic Background</div>
+    <div style="margin-top:1.5rem">
+      <div style="background:var(--surface2);border:var(--card-border);border-radius:14px;padding:2rem;margin-bottom:1rem">
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700">B.Tech, Electronics & Telecommunication Engineering</h3>
+        <p style="color:var(--accent2);font-family:'JetBrains Mono',monospace;font-size:0.8rem;margin:0.3rem 0">Bharati Vidyapeeth College of Engineering, Pune · 2022–2026 · Grade: O (Outstanding)</p>
+        <p style="font-size:0.82rem;color:var(--text-dim);margin-top:0.5rem">Publication: <em>Physical Design aware Scan Cell reordering for Low power testing</em> (EWDTS)</p>
+        <div class="tags" style="margin-top:0.8rem">
+          <span class="tag">Calculus</span><span class="tag">Linear Algebra</span>
+          <span class="tag">Differential Equations</span><span class="tag">Numerical Methods</span>
+          <span class="tag">Probability & Statistics</span><span class="tag">Optimization</span>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:var(--card-border);border-radius:14px;padding:1.5rem">
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700">12th (CBSE), PCM</h3>
+        <p style="color:var(--accent2);font-family:'JetBrains Mono',monospace;font-size:0.8rem;margin:0.3rem 0">Kendriya Vidyalaya No. 1 Ajmer · 2020–2021 · Grade: A</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container reveal">
+    <div class="section-label">// let's connect</div>
+    <div class="section-title">Get In Touch</div>
+    <div class="section-desc">Open to annotation roles, AI evaluation contracts, and freelance opportunities.</div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="c-icon">✉️</div>
+        <h4>Email</h4>
+        <p><a href="/cdn-cgi/l/email-protection#681b001d0a0009051b1d060c0d1a03090c09055151280f05090104460b0705"><span class="__cf_email__" data-cfemail="186b706d7a7079756b6d767c7d6a73797c79752121587f75797174367b7775">[email&#160;protected]</span></a></p>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">📞</div>
+        <h4>Phone</h4>
+        <p>+91-9270535356</p>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">📍</div>
+        <h4>Location</h4>
+        <p>Pune, Maharashtra, India</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Shubham Sunder Kadam · Built with precision and attention to detail.</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.o
